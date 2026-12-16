@@ -42,3 +42,7 @@ The tool addresses comparison of retrieval runs before examining generation. Exi
 Application code and the synthetic example use the MIT license. The dataset generator uses [SQuAD v1.1](https://rajpurkar.github.io/SQuAD-explorer/), introduced by Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Liang ([paper](https://aclanthology.org/D16-1264/)). The dataset is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This repository distributes only the generator. The optional reference checker uses [ir-measures 0.4.3](https://pypi.org/project/ir-measures/0.4.3/) (Apache-2.0). See MacAvaney, Macdonald, and Ounis, [Streamlining Evaluation with ir-measures](https://doi.org/10.1007/978-3-030-99739-7_38).
 
 A static browser interface could help users inspect per-query regressions without installing Python. The current CLI is useful in CI and already emits per-query JSON. A browser interface would need careful local file handling and accessible reporting; its additional usefulness has not yet been assessed with users.
+
+## Reproduce CI exit codes
+
+Run `python examples/ci-example.py`. The bundled fixture demonstrates exit 0 for a passing aggregate threshold, 1 for a per-query regression, and 2 for an invalid threshold. The thresholds check recall, reciprocal rank and nDCG.
