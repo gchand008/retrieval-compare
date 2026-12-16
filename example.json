@@ -1,0 +1,14 @@
+{
+  "judgments": {
+    "rotation": ["guide-rotate", "api-keys"],
+    "timeout": ["http-timeout"]
+  },
+  "baseline": {
+    "rotation": ["intro", "guide-rotate", "api-keys"],
+    "timeout": ["http-timeout", "intro"]
+  },
+  "candidate": {
+    "rotation": ["guide-rotate", "intro", "api-keys"],
+    "timeout": ["intro", "http-timeout"]
+  }
+}
