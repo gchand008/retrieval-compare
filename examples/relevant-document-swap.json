@@ -1,0 +1,5 @@
+{
+  "judgments": {"q": ["a", "b"]},
+  "baseline": {"q": ["a"]},
+  "candidate": {"q": ["b"]}
+}

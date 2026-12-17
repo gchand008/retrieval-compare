@@ -1,5 +1,15 @@
 # Retrieval Compare
 
+### Inspect changes in retrieved relevant documents
+
+Run `retrieval-compare examples/relevant-document-swap.json --k 1 --relevant-changes` (or use `python -m retrieval_compare`). The example loses one judged relevant document and gains another while all metric deltas stay at zero.
+
+The diagnostic counts lost, gained and retained documents per query. Totals sum query-document pairs, so a document can contribute to more than one query. It uses the existing top-k ranking and positive relevance grades. A missing query in one run contributes an empty set for that run. Enable it through the API with `compare(data, k, relevant_changes=True)`.
+
+Add `--include-document-ids` together with `--relevant-changes` to return sorted document IDs per query. The API equivalent is `include_document_ids=True` with `relevant_changes=True`. The default diagnostic omits document IDs, but JSON still contains query IDs. Keep sensitive IDs out of shared logs and CI artifacts. The diagnostic leaves metrics and CI exit decisions unchanged. A changed document may still provide equivalent evidence.
+
+Thanks to [danielfullsite for the public example and suggestion](https://github.com/gchand008/retrieval-compare/issues/1#issuecomment-7796939433).
+
 Compare two ranked retrieval runs against the same relevance judgments. It reports recall@k, reciprocal rank@k and linear-gain nDCG@k per query and macro-averaged deltas. The tool runs offline with Python 3.10+ and the standard library.
 
 Install from a local checkout with `python -m pip install .`. Then run `retrieval-compare example.json --k 2`, or invoke the installed module with `python -m retrieval_compare example.json --k 2` using the same Python interpreter. Installation uses setuptools. The installed tool has no runtime dependencies. To run without installation, use the commands below.

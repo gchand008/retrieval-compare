@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "retrieval-compare"
-version = "0.1.0"
+version = "0.2.0"
 description = "Compare retrieval runs and detect per-query regressions"
 requires-python = ">=3.10"
 license = {text = "MIT"}

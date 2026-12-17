@@ -17,7 +17,7 @@ jobs:
       - name: Build and install wheel
         run: |
           python -m pip wheel --no-deps --wheel-dir wheelhouse .
-          python -m pip install --no-index --no-deps --find-links wheelhouse retrieval-compare==0.1.0
+          python -m pip install --no-index --no-deps --find-links wheelhouse retrieval-compare==0.2.0
       - name: Check installed CLI and module
         working-directory: wheelhouse
         shell: bash
