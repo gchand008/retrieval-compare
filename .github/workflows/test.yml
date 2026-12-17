@@ -36,3 +36,15 @@ jobs:
           check_exit 1 retrieval-compare ../example.json --k 2 --max-query-drop 0.499
           check_exit 2 retrieval-compare ../example.json --k 0
           check_exit 0 python -m retrieval_compare ../example.json --k 2
+          check_exit 0 retrieval-compare ../examples/relevant-document-swap.json --k 1 --max-query-drop 0
+          cp comparison.json default.json
+          check_exit 0 retrieval-compare ../examples/relevant-document-swap.json --k 1 --max-query-drop 0 --relevant-changes
+          cp comparison.json counts.json
+          check_exit 0 retrieval-compare ../examples/relevant-document-swap.json --k 1 --max-query-drop 0 --relevant-changes --include-document-ids
+          python -c 'import json; d,c,i=[json.load(open(f,encoding="utf-8")) for f in ("default.json","counts.json","comparison.json")]; k="relevant_document_changes"; expected={"lost":1,"gained":1,"retained":0}; assert k not in d and c[k]["counts"]==expected and i[k]["counts"]==expected; assert c["per_query"]["q"][k]=={"counts":expected}; assert i["per_query"]["q"][k]["document_ids"]=={"lost":["a"],"gained":["b"],"retained":[]}; assert all(v==0 for v in d["per_query"]["q"]["delta"].values()); assert all(c["per_query"]["q"]["delta"][m]==v==i["per_query"]["q"]["delta"][m] for m,v in d["per_query"]["q"]["delta"].items()); assert "document_ids" not in json.dumps(c)'
+      - name: Compare metrics with ir-measures (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          python -m venv reference-env
+          reference-env/bin/python -m pip install ir-measures==0.4.3 pytrec-eval-terrier==0.5.11
+          reference-env/bin/python verify_ir_measures.py
