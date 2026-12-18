@@ -1,0 +1,25 @@
+name: Verify tutorial once
+on:
+  push:
+    branches: [verify-ci-tutorial-only]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 98074e2fc4bdd3fa147e8bf9ab2c6a494829a77a
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check retrieval thresholds
+        shell: bash
+        run: |
+          python examples/ci/verify.py
+          status=0
+          python -m retrieval_compare --qrels examples/ci/qrels.txt --baseline examples/ci/baseline.run --candidate examples/ci/candidate.run --k 2 --max-drop 0.05 --max-query-drop 0.20 --relevant-changes > "$RUNNER_TEMP/comparison.json" || status=$?
+          test "$status" -eq 1
+          python -c 'import json,os; r=json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "comparison.json"))); assert not r["regressions"] and len(r["query_regressions"]) == 3 and all(x["query"] == "returns" for x in r["query_regressions"])'
