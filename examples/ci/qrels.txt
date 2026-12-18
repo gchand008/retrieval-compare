@@ -1,0 +1,6 @@
+returns 0 d1 1
+returns 0 d2 0
+shipping 0 d3 1
+shipping 0 d4 0
+billing 0 d5 1
+billing 0 d6 0

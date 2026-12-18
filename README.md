@@ -56,3 +56,5 @@ A static browser interface could help users inspect per-query regressions withou
 ## Reproduce CI exit codes
 
 Run `python examples/ci-example.py`. The bundled fixture demonstrates exit 0 for a passing aggregate threshold, 1 for a per-query regression, and 2 for an invalid threshold. The thresholds check recall, reciprocal rank and nDCG.
+
+[Run a paired TREC regression gate in CI](examples/ci/README.md) and inspect document swaps that leave scores unchanged.
